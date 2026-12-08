@@ -312,7 +312,8 @@ const SONGS=[
   ['In Case Nashville Calls','in-case-nashville-calls','pub-singing'],
   ['Sunlight on Your Face','sunlight-on-your-face','pub-verandah'],
   ['The Night Mail','the-night-mail','lounge-carriage'],
-  ['Where the Creek Runs Up','where-the-creek-runs-up','daydream'],['Mount Wombat Blue','mount-wombat-blue','mount-wombat']
+  ['Where the Creek Runs Up','where-the-creek-runs-up','daydream'],['Mount Wombat Blue','mount-wombat-blue','mount-wombat'],
+  ['Under Starry Southern Skies','under-starry-southern-skies','wheat-field']
 ];
 list=SONGS.map(([title,file,img])=>({id:++uid,title,artist:'Tamsin Willowby',url:`songs/${file}.mp3`,art:`img/${img}.jpg`,dur:NaN}));
 list.forEach(probe);
@@ -332,7 +333,7 @@ window.__twOK=true;
 /* safety net: if the player above could not start (very old phones), show plain play buttons */
 window.onload=function(){
   if(window.__twOK)return;
-  var S=[['Dusty Brown','dusty-brown'],['Someday, One Day','someday-one-day'],['Things Left Behind','things-left-behind'],['Find Me There Too','find-me-there-too'],['In Case Nashville Calls','in-case-nashville-calls'],['Sunlight on Your Face','sunlight-on-your-face'],['The Night Mail','the-night-mail'],['Where the Creek Runs Up','where-the-creek-runs-up'],['Mount Wombat Blue','mount-wombat-blue']];
+  var S=[['Dusty Brown','dusty-brown'],['Someday, One Day','someday-one-day'],['Things Left Behind','things-left-behind'],['Find Me There Too','find-me-there-too'],['In Case Nashville Calls','in-case-nashville-calls'],['Sunlight on Your Face','sunlight-on-your-face'],['The Night Mail','the-night-mail'],['Where the Creek Runs Up','where-the-creek-runs-up'],['Mount Wombat Blue','mount-wombat-blue'],['Under Starry Southern Skies','under-starry-southern-skies']];
   var ol=document.getElementById('list'),h='';
   for(var i=0;i<S.length;i++){h+='<li style="display:block;padding:12px 0"><b>'+(i+1)+'. '+S[i][0]+'</b><br><audio controls preload="none" style="width:100%;margin-top:6px" src="songs/'+S[i][1]+'.mp3"></audio></li>'}
   ol.innerHTML=h;
