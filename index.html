@@ -97,6 +97,7 @@ li .pick{grid-column:1}
 .keys kbd{font:700 12px Archivo;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--panel)}
 .note{font-size:13px;color:var(--muted);margin:0}
 input[type=file]{display:none}
+.new{display:inline-block;background:#1e3a8a;color:#fff;font:700 10px/1 Archivo,sans-serif;letter-spacing:.08em;padding:4px 7px 3px;border-radius:3px;margin-left:8px;vertical-align:2px}
 /* older iPhones (iOS before 17.5 / 15): plain colours and sizes */
 @supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#1b1310;--muted:#6e5f58;--line:#ece4df;--panel:#fbf7f5;--red:#e2412b}}
 @supports not (inset:0){.fig canvas,.rec::after{top:0;right:0;bottom:0;left:0}.rec{top:13%;right:13%;bottom:13%;left:13%}.label{top:32%;right:32%;bottom:32%;left:32%}}
@@ -182,11 +183,13 @@ function probe(t){
   a.onloadedmetadata=()=>{t.dur=a.duration;render()};
   a.src=t.url;
 }
+/* NEW badge: shows for two days after the date added */
+function isNew(t){if(!t.added)return false;const a=new Date(t.added).getTime();return isFinite(a)&&Date.now()-a<2*864e5}
 function render(){
   const q='';
   const rows=list.map((t,i)=>({t,i}));
   $('list').innerHTML=rows.map(({t,i})=>`<li class="${i===cur?'cur':''}" data-i="${i}">
-    <button class="pick" data-i="${i}" aria-label="Play ${esc(t.title)}"><span class="n">${i===cur&&!audio.paused?'▶':i+1}</span><span><span class="t">${esc(t.title)}</span><span class="a">${esc(t.artist||'Unknown artist')}</span></span><span class="d">${fmt(t.dur)}</span></button>
+    <button class="pick" data-i="${i}" aria-label="Play ${esc(t.title)}"><span class="n">${i===cur&&!audio.paused?'▶':i+1}</span><span><span class="t">${esc(t.title)}${isNew(t)?'<span class="new">NEW</span>':''}</span><span class="a">${esc(t.artist||'Unknown artist')}</span></span><span class="d">${fmt(t.dur)}</span></button>
     <button class="x" data-x="${i}" aria-label="Remove ${esc(t.title)}">×</button></li>`).join('');
   const total=list.reduce((s,t)=>s+(isFinite(t.dur)?t.dur:0),0);
   $('count').textContent=`${list.length} songs · ${fmt(total)}`;
@@ -316,9 +319,9 @@ const SONGS=[
   ['Where the Creek Runs Up','where-the-creek-runs-up','daydream'],['Mount Wombat Blue','mount-wombat-blue','mount-wombat'],
   ['Under Starry Southern Skies','under-starry-southern-skies','under-starry-southern-skies'],
   ['Every Word','every-word','every-word'],
-  ['Light on the Line','light-on-the-line','light-on-the-line']
+  ['Light on the Line','light-on-the-line','light-on-the-line','2026-12-10T12:30:00+10:00']
 ];
-list=SONGS.map(([title,file,img])=>({id:++uid,title,artist:'Tamsin Willowby',url:`songs/${file}.mp3`,art:`img/${img}.jpg`,dur:NaN}));
+list=SONGS.map(([title,file,img,added])=>({id:++uid,title,added,artist:'Tamsin Willowby',url:`songs/${file}.mp3`,art:`img/${img}.jpg`,dur:NaN}));
 list.forEach(probe);
 load(0,false);
 $('playAll').onclick=()=>{shuffle=false;syncModes();load(0)};
