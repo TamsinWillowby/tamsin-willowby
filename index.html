@@ -354,7 +354,7 @@ const SONGS=[
   ['Under Starry Southern Skies','under-starry-southern-skies','under-starry-southern-skies'],
   ['Every Word','every-word','every-word'],
   ['Light on the Line','light-on-the-line','light-on-the-line','2026-12-10T12:30:00+10:00'],
-  ['Memories of Ruth','memories-of-ruth','memories-of-ruth','2026-12-18T18:00:00+10:00']
+  ['Memories of Ruth','Memories of Ruth','memories-of-ruth','2026-12-18T18:00:00+10:00']
 ];
 list=SONGS.map(([title,file,img,added])=>({id:++uid,title,file,added,artist:'Tamsin Willowby',url:`songs/${file}.mp3`,art:`img/${img}.jpg`,dur:NaN}));
 list.forEach(probe);
