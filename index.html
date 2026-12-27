@@ -227,13 +227,16 @@ function like(i){
 }
 /* NEW badge: shows for two days after the date added */
 function isNew(t){if(!t.added)return false;const a=new Date(t.added).getTime();return isFinite(a)&&Date.now()-a<2*864e5}
-/* a story tag beside one song */
-const STORY={file:'where-the-creek-runs-up',page:'wade.html',label:"Wade's Story"};
+/* a link tag beside a song: song file, label, page, name for the visit counter */
+const TAGS={
+  'where-the-creek-runs-up':{label:"Wade's Story",page:'wade.html',count:'wade-story-link',title:"Opened Wade's story"},
+  'mount-wombat-blue':{label:'Tess and Wayne',page:'http://www.mtwombatjunipers.com.au',out:true,count:'tess-and-wayne-link',title:'Opened Mt Wombat Junipers'}
+};
 function render(){
   const q='';
   const rows=list.map((t,i)=>({t,i}));
-  $('list').innerHTML=rows.map(({t,i})=>`<li class="${i===cur?'cur':''}${t.file===STORY.file?' st':''}" data-i="${i}">
-    <button class="pick" data-i="${i}" aria-label="Play ${esc(t.title)}"><span class="n">${i===cur&&!audio.paused?'▶':i+1}</span><span><span class="t">${esc(t.title)}${isNew(t)?'<span class="new">NEW</span>':''}</span><span class="a">${esc(t.artist||'Unknown artist')}</span></span><span class="d">${fmt(t.dur)}</span></button>${t.file===STORY.file?`<a class="new story" data-story href="${STORY.page}">${STORY.label}</a><span class="d">${fmt(t.dur)}</span>`:''}
+  $('list').innerHTML=rows.map(({t,i})=>`<li class="${i===cur?'cur':''}${TAGS[t.file]?' st':''}" data-i="${i}">
+    <button class="pick" data-i="${i}" aria-label="Play ${esc(t.title)}"><span class="n">${i===cur&&!audio.paused?'▶':i+1}</span><span><span class="t">${esc(t.title)}${isNew(t)?'<span class="new">NEW</span>':''}</span><span class="a">${esc(t.artist||'Unknown artist')}</span></span><span class="d">${fmt(t.dur)}</span></button>${TAGS[t.file]?`<a class="new story" data-story="${t.file}" href="${TAGS[t.file].page}"${TAGS[t.file].out?' target="_blank" rel="noopener"':''}>${TAGS[t.file].label}</a><span class="d">${fmt(t.dur)}</span>`:''}
     <button class="like${liked.has(t.file)?' on':''}${i===popped?' pop':''}" data-like="${i}" aria-pressed="${liked.has(t.file)}" aria-label="${liked.has(t.file)?'You like':'Like'} ${esc(t.title)}${likes[t.file]?', '+likes[t.file]+' likes':''}" title="${liked.has(t.file)?'You like this song':'Like this song'}">${HEART}<span>${likes[t.file]?likes[t.file]:''}</span></button>
     <a class="dl" data-dl="${i}" href="${esc(t.url)}" download="Tamsin Willowby - ${esc(t.title)}.mp3" aria-label="Download ${esc(t.title)}" title="Download this song">${DOWN}</a>
     <button class="x" data-x="${i}" aria-label="Remove ${esc(t.title)}">×</button></li>`).join('');
@@ -318,7 +321,8 @@ $('shuf').onclick=()=>{shuffle=!shuffle;syncModes()};
 $('rep').onclick=()=>{repeat={off:'all',all:'one',one:'off'}[repeat];syncModes()};
 
 $('list').addEventListener('click',e=>{
-  if(e.target.closest('[data-story]')){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'wade-story-link',title:"Opened Wade's story",event:true})}catch(x){}return}
+  const st=e.target.closest('[data-story]');
+  if(st){const g=TAGS[st.dataset.story];try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:g.count,title:g.title,event:true})}catch(x){}return}
   const lk=e.target.closest('[data-like]');
   if(lk){like(+lk.dataset.like);return}
   const dl=e.target.closest('[data-dl]');
@@ -398,7 +402,7 @@ window.onload=function(){
   if(window.__twOK)return;
   var S=[['Dusty Brown','dusty-brown'],['Someday, One Day','someday-one-day'],['Things Left Behind','things-left-behind'],['Find Me There Too','find-me-there-too'],['In Case Nashville Calls','in-case-nashville-calls'],['Sunlight on Your Face','sunlight-on-your-face'],['The Night Mail','the-night-mail'],['Where the Creek Runs Up','where-the-creek-runs-up'],['Mount Wombat Blue','mount-wombat-blue'],['Under Starry Southern Skies','under-starry-southern-skies'],['Light on the Line','light-on-the-line'],['Memories of Ruth','Memories of Ruth'],['Christmas at the Siding','christmas-at-the-siding'],['On This Sleepy Sunday Morning','../on-this-sleepy-sunday-morning'],['Every Word','every-word']];
   var ol=document.getElementById('list'),h='';
-  for(var i=0;i<S.length;i++){h+='<li style="display:block;padding:12px 0"><b>'+(i+1)+'. '+S[i][0]+'</b>'+(S[i][1]==='where-the-creek-runs-up'?' <a class="new" href="wade.html">Wade\'s Story</a>':'')+'<br><audio controls preload="none" style="width:100%;margin-top:6px" src="songs/'+S[i][1]+'.mp3"></audio><br><a href="songs/'+S[i][1]+'.mp3" download>Download</a></li>'}
+  for(var i=0;i<S.length;i++){h+='<li style="display:block;padding:12px 0"><b>'+(i+1)+'. '+S[i][0]+'</b>'+(S[i][1]==='where-the-creek-runs-up'?' <a class="new" href="wade.html">Wade\'s Story</a>':'')+(S[i][1]==='mount-wombat-blue'?' <a class="new" href="http://www.mtwombatjunipers.com.au" target="_blank" rel="noopener">Tess and Wayne</a>':'')+'<br><audio controls preload="none" style="width:100%;margin-top:6px" src="songs/'+S[i][1]+'.mp3"></audio><br><a href="songs/'+S[i][1]+'.mp3" download>Download</a></li>'}
   ol.innerHTML=h;
   var c=document.querySelector('.ctl');if(c)c.style.display='none';
   var k=document.querySelector('.seek');if(k)k.style.display='none';
