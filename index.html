@@ -98,13 +98,17 @@ li .pick{grid-column:1}
 .keys kbd{font:700 12px Archivo;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--panel)}
 .note{font-size:13px;color:var(--muted);margin:0}
 input[type=file]{display:none}
-li{grid-template-columns:minmax(0,1fr) auto}
-.like{display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:40px;justify-content:center;padding:0 12px;margin-right:4px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+li{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+.like{display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:40px;justify-content:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
 .like svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
 .like:hover{color:var(--red);border-color:var(--red)}
 .like.on{color:var(--red);border-color:var(--red);cursor:default}
 .like.on svg{fill:currentColor}
 .like span:empty{display:none}
+.dl{display:grid;place-items:center;width:40px;height:40px;margin-right:4px;border-radius:50%;border:1px solid var(--line);color:var(--muted)}
+.dl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){li .t{white-space:normal;line-height:1.25}}
+.dl:hover{color:var(--red);border-color:var(--red)}
 .like.pop svg{animation:pop .4s}
 @keyframes pop{50%{transform:scale(1.4)}}
 @media(prefers-reduced-motion:reduce){.like.pop svg{animation:none}}
@@ -203,6 +207,7 @@ function probe(t){
 }
 /* LIKES: counts kept by the free Abacus counter service; each browser remembers what it liked */
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+const DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></svg>';
 const LIKES_API='https://abacus.jasoncameron.dev',LIKES_NS='tamsin-willowby-songs';
 let likes={},liked=new Set(store.get('liked',[])),popped=-1;
 function loadLikes(){list.forEach(t=>{fetch(`${LIKES_API}/get/${LIKES_NS}/${t.file}`).then(r=>r.ok?r.json():{value:0}).then(d=>{likes[t.file]=+d.value||0;render()}).catch(()=>{})})}
@@ -220,6 +225,7 @@ function render(){
   $('list').innerHTML=rows.map(({t,i})=>`<li class="${i===cur?'cur':''}" data-i="${i}">
     <button class="pick" data-i="${i}" aria-label="Play ${esc(t.title)}"><span class="n">${i===cur&&!audio.paused?'▶':i+1}</span><span><span class="t">${esc(t.title)}${isNew(t)?'<span class="new">NEW</span>':''}</span><span class="a">${esc(t.artist||'Unknown artist')}</span></span><span class="d">${fmt(t.dur)}</span></button>
     <button class="like${liked.has(t.file)?' on':''}${i===popped?' pop':''}" data-like="${i}" aria-pressed="${liked.has(t.file)}" aria-label="${liked.has(t.file)?'You like':'Like'} ${esc(t.title)}${likes[t.file]?', '+likes[t.file]+' likes':''}" title="${liked.has(t.file)?'You like this song':'Like this song'}">${HEART}<span>${likes[t.file]?likes[t.file]:''}</span></button>
+    <a class="dl" data-dl="${i}" href="${esc(t.url)}" download="Tamsin Willowby - ${esc(t.title)}.mp3" aria-label="Download ${esc(t.title)}" title="Download this song">${DOWN}</a>
     <button class="x" data-x="${i}" aria-label="Remove ${esc(t.title)}">×</button></li>`).join('');
   const total=list.reduce((s,t)=>s+(isFinite(t.dur)?t.dur:0),0);
   $('count').textContent=`${list.length} songs · ${fmt(total)}`;
@@ -304,6 +310,8 @@ $('rep').onclick=()=>{repeat={off:'all',all:'one',one:'off'}[repeat];syncModes()
 $('list').addEventListener('click',e=>{
   const lk=e.target.closest('[data-like]');
   if(lk){like(+lk.dataset.like);return}
+  const dl=e.target.closest('[data-dl]');
+  if(dl){const t=list[+dl.dataset.dl];try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'download/'+t.file,title:'Download: '+t.title,event:true})}catch(x){}return}
   const p=e.target.closest('[data-i]');
   if(p){const i=+p.dataset.i;i===cur?toggle():load(i)}
 });
@@ -379,7 +387,7 @@ window.onload=function(){
   if(window.__twOK)return;
   var S=[['Dusty Brown','dusty-brown'],['Someday, One Day','someday-one-day'],['Things Left Behind','things-left-behind'],['Find Me There Too','find-me-there-too'],['In Case Nashville Calls','in-case-nashville-calls'],['Sunlight on Your Face','sunlight-on-your-face'],['The Night Mail','the-night-mail'],['Where the Creek Runs Up','where-the-creek-runs-up'],['Mount Wombat Blue','mount-wombat-blue'],['Under Starry Southern Skies','under-starry-southern-skies'],['Light on the Line','light-on-the-line'],['Memories of Ruth','Memories of Ruth'],['Christmas at the Siding','christmas-at-the-siding'],['On This Sleepy Sunday Morning','../on-this-sleepy-sunday-morning'],['Every Word','every-word']];
   var ol=document.getElementById('list'),h='';
-  for(var i=0;i<S.length;i++){h+='<li style="display:block;padding:12px 0"><b>'+(i+1)+'. '+S[i][0]+'</b><br><audio controls preload="none" style="width:100%;margin-top:6px" src="songs/'+S[i][1]+'.mp3"></audio></li>'}
+  for(var i=0;i<S.length;i++){h+='<li style="display:block;padding:12px 0"><b>'+(i+1)+'. '+S[i][0]+'</b><br><audio controls preload="none" style="width:100%;margin-top:6px" src="songs/'+S[i][1]+'.mp3"></audio><br><a href="songs/'+S[i][1]+'.mp3" download>Download</a></li>'}
   ol.innerHTML=h;
   var c=document.querySelector('.ctl');if(c)c.style.display='none';
   var k=document.querySelector('.seek');if(k)k.style.display='none';
