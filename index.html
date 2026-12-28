@@ -366,19 +366,20 @@ function frame(){
 requestAnimationFrame(frame);
 
 const SONGS=[
-  ['Dusty Brown','dusty-brown','dusty-road'],
-  ['Someday, One Day','someday-one-day','dawn-platform'],
-  ['Things Left Behind','things-left-behind','listening-window'],
-  ['Find Me There Too','find-me-there-too','wheat-field'],
-  ['In Case Nashville Calls','in-case-nashville-calls','pub-singing'],
-  ['Sunlight on Your Face','sunlight-on-your-face','pub-verandah'],
-  ['The Night Mail','the-night-mail','lounge-carriage'],
-  ['Where the Creek Runs Up','where-the-creek-runs-up','daydream'],['Mount Wombat Blue','mount-wombat-blue','mount-wombat'],
-  ['Under Starry Southern Skies','under-starry-southern-skies','under-starry-southern-skies'],
   ['Light on the Line','light-on-the-line','light-on-the-line','2026-12-10T12:30:00+10:00'],
-  ['Memories of Ruth','Memories of Ruth','memories-of-ruth','2026-12-18T18:00:00+10:00'],
+  ['The Night Mail','the-night-mail','lounge-carriage'],
+  ['Dusty Brown','dusty-brown','dusty-road'],
+  ['In Case Nashville Calls','in-case-nashville-calls','pub-singing'],
+  ['Where the Creek Runs Up','where-the-creek-runs-up','daydream'],
+  ['Mount Wombat Blue','mount-wombat-blue','mount-wombat'],
+  ['Someday, One Day','someday-one-day','dawn-platform'],
+  ['Find Me There Too','find-me-there-too','wheat-field'],
+  ['Under Starry Southern Skies','under-starry-southern-skies','under-starry-southern-skies'],
+  ['Things Left Behind','things-left-behind','listening-window'],
+  ['Sunlight on Your Face','sunlight-on-your-face','pub-verandah'],
   ['Christmas at the Siding','christmas-at-the-siding','christmas-at-the-siding','2026-12-21T19:45:00+10:00'],
   ['On This Sleepy Sunday Morning','on-this-sleepy-sunday-morning','on-this-sleepy-sunday-morning','2026-12-27T12:15:00+10:00',true],
+  ['Memories of Ruth','Memories of Ruth','memories-of-ruth','2026-12-18T18:00:00+10:00'],
   ['Every Word','every-word','every-word']
 ];
 list=SONGS.map(([title,file,img,added,top])=>({id:++uid,title,file,added,artist:'Tamsin Willowby',url:`${top?'':'songs/'}${file}.mp3`,art:`${top?'':'img/'}${img}.jpg`,dur:NaN}));
@@ -400,7 +401,7 @@ window.__twOK=true;
 /* safety net: if the player above could not start (very old phones), show plain play buttons */
 window.onload=function(){
   if(window.__twOK)return;
-  var S=[['Dusty Brown','dusty-brown'],['Someday, One Day','someday-one-day'],['Things Left Behind','things-left-behind'],['Find Me There Too','find-me-there-too'],['In Case Nashville Calls','in-case-nashville-calls'],['Sunlight on Your Face','sunlight-on-your-face'],['The Night Mail','the-night-mail'],['Where the Creek Runs Up','where-the-creek-runs-up'],['Mount Wombat Blue','mount-wombat-blue'],['Under Starry Southern Skies','under-starry-southern-skies'],['Light on the Line','light-on-the-line'],['Memories of Ruth','Memories of Ruth'],['Christmas at the Siding','christmas-at-the-siding'],['On This Sleepy Sunday Morning','../on-this-sleepy-sunday-morning'],['Every Word','every-word']];
+  var S=[['Light on the Line','light-on-the-line'],['The Night Mail','the-night-mail'],['Dusty Brown','dusty-brown'],['In Case Nashville Calls','in-case-nashville-calls'],['Where the Creek Runs Up','where-the-creek-runs-up'],['Mount Wombat Blue','mount-wombat-blue'],['Someday, One Day','someday-one-day'],['Find Me There Too','find-me-there-too'],['Under Starry Southern Skies','under-starry-southern-skies'],['Things Left Behind','things-left-behind'],['Sunlight on Your Face','sunlight-on-your-face'],['Christmas at the Siding','christmas-at-the-siding'],['On This Sleepy Sunday Morning','../on-this-sleepy-sunday-morning'],['Memories of Ruth','Memories of Ruth'],['Every Word','every-word']];
   var ol=document.getElementById('list'),h='';
   for(var i=0;i<S.length;i++){h+='<li style="display:block;padding:12px 0"><b>'+(i+1)+'. '+S[i][0]+'</b>'+(S[i][1]==='where-the-creek-runs-up'?' <a class="new" href="wade.html">Wade\'s Story</a>':'')+(S[i][1]==='mount-wombat-blue'?' <a class="new" href="http://www.mtwombatjunipers.com.au" target="_blank" rel="noopener">Tess and Wayne</a>':'')+'<br><audio controls preload="none" style="width:100%;margin-top:6px" src="songs/'+S[i][1]+'.mp3"></audio><br><a href="songs/'+S[i][1]+'.mp3" download>Download</a></li>'}
   ol.innerHTML=h;
