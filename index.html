@@ -367,6 +367,7 @@ requestAnimationFrame(frame);
 
 const SONGS=[
   ['Light on the Line','light-on-the-line','light-on-the-line','2026-12-10T12:30:00+10:00'],
+  ["Stationmaster's Daughter",'stationmasters-daughter','stationmasters-daughter','2026-12-31T19:00:00+10:00'],
   ['The Night Mail','the-night-mail','lounge-carriage'],
   ['Dusty Brown','dusty-brown','dusty-road'],
   ['In Case Nashville Calls','in-case-nashville-calls','pub-singing'],
@@ -401,7 +402,7 @@ window.__twOK=true;
 /* safety net: if the player above could not start (very old phones), show plain play buttons */
 window.onload=function(){
   if(window.__twOK)return;
-  var S=[['Light on the Line','light-on-the-line'],['The Night Mail','the-night-mail'],['Dusty Brown','dusty-brown'],['In Case Nashville Calls','in-case-nashville-calls'],['Where the Creek Runs Up','where-the-creek-runs-up'],['Mount Wombat Blue','mount-wombat-blue'],['Someday, One Day','someday-one-day'],['Find Me There Too','find-me-there-too'],['Under Starry Southern Skies','under-starry-southern-skies'],['Things Left Behind','things-left-behind'],['Sunlight on Your Face','sunlight-on-your-face'],['Christmas at the Siding','christmas-at-the-siding'],['On This Sleepy Sunday Morning','../on-this-sleepy-sunday-morning'],['Memories of Ruth','Memories of Ruth'],['Every Word','every-word']];
+  var S=[['Light on the Line','light-on-the-line'],["Stationmaster's Daughter",'stationmasters-daughter'],['The Night Mail','the-night-mail'],['Dusty Brown','dusty-brown'],['In Case Nashville Calls','in-case-nashville-calls'],['Where the Creek Runs Up','where-the-creek-runs-up'],['Mount Wombat Blue','mount-wombat-blue'],['Someday, One Day','someday-one-day'],['Find Me There Too','find-me-there-too'],['Under Starry Southern Skies','under-starry-southern-skies'],['Things Left Behind','things-left-behind'],['Sunlight on Your Face','sunlight-on-your-face'],['Christmas at the Siding','christmas-at-the-siding'],['On This Sleepy Sunday Morning','../on-this-sleepy-sunday-morning'],['Memories of Ruth','Memories of Ruth'],['Every Word','every-word']];
   var ol=document.getElementById('list'),h='';
   for(var i=0;i<S.length;i++){h+='<li style="display:block;padding:12px 0"><b>'+(i+1)+'. '+S[i][0]+'</b>'+(S[i][1]==='where-the-creek-runs-up'?' <a class="new" href="wade.html">Wade\'s Story</a>':'')+(S[i][1]==='mount-wombat-blue'?' <a class="new" href="http://www.mtwombatjunipers.com.au" target="_blank" rel="noopener">Tess and Wayne</a>':'')+'<br><audio controls preload="none" style="width:100%;margin-top:6px" src="songs/'+S[i][1]+'.mp3"></audio><br><a href="songs/'+S[i][1]+'.mp3" download>Download</a></li>'}
   ol.innerHTML=h;
